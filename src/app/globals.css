@@ -1,0 +1,439 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* `.dark` is set by the theme script (src/lib/theme.ts). With no `js` class on <html>
+   (scripts off or failed) the dark variant follows the system setting instead. */
+@custom-variant dark {
+  &:is(.dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:is(:root:not(.js) *) {
+      @slot;
+    }
+  }
+}
+
+/* Applies only while scripts haven't run (no `js` class on <html>) */
+@custom-variant no-js (&:is(:root:not(.js) *));
+
+/* The desktop sidebar while it is collapsed to icons (src/lib/sidebar-state.ts): on the aside and
+   everything in it, so the phone sheet, which is outside it, never takes this look */
+@custom-variant rail (&:is(:root[data-sidebar-collapsed] [data-sidebar-rail], :root[data-sidebar-collapsed] [data-sidebar-rail] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), var(--font-khmer), sans-serif;
+  --font-heading: var(--font-poppins), var(--font-khmer), sans-serif;
+  --font-numeric: var(--font-mulish), var(--font-khmer), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-expense: var(--chart-expense);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-danger-ink: var(--danger-ink);
+  --color-warning-ink: var(--warning-ink);
+  --color-change-up: var(--change-up);
+  --color-change-down: var(--change-down);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight: var(--highlight);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Values from the Figma design ("Copy of CamFinSight", --lf-* tokens) */
+  --background: oklch(0.984 0.003 247.9);
+  --foreground: oklch(0.210 0.032 264.7);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.210 0.032 264.7);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.210 0.032 264.7);
+  --primary: oklch(0.413 0.210 267.3);
+  --primary-foreground: oklch(1 0 0);
+  /* Teal accent (Figma --lf-secondary-strong) */
+  --highlight: oklch(0.511 0.086 186.4);
+  --highlight-foreground: oklch(1 0 0);
+  --secondary: oklch(0.968 0.007 247.9);
+  --secondary-foreground: oklch(0.210 0.032 264.7);
+  --muted: oklch(0.968 0.007 247.9);
+  --muted-foreground: oklch(0.554 0.041 257.4);
+  --accent: oklch(0.959 0.016 274.8);
+  --accent-foreground: oklch(0.413 0.210 267.3);
+  --destructive: oklch(0.577 0.215 27.3);
+  /* Green of the frames' check marks and "Passwords match." (authentication) */
+  --success: oklch(0.527 0.137 150);
+  /* Text on the tinted pills (success, danger, warning): 4.5:1 or better on their tints */
+  --success-ink: oklch(0.42 0.11 150);
+  --danger-ink: oklch(0.46 0.17 27);
+  --warning-ink: oklch(0.44 0.09 70);
+  /* Text and tint of a rise and a fall (green up, red down): a little deeper than success and destructive so small text keeps 4.5:1 on the tint */
+  --change-up: oklch(0.50 0.13 150);
+  --change-down: oklch(0.52 0.20 27.3);
+  --border: oklch(0.929 0.013 255.5);
+  --input: oklch(0.869 0.020 252.9);
+  --ring: oklch(0.413 0.210 267.3);
+  --chart-1: oklch(0.413 0.210 267.3);
+  --chart-2: oklch(0.511 0.086 186.4);
+  --chart-3: oklch(0.769 0.165 70.1);
+  --chart-4: oklch(0.554 0.041 257.4);
+  --chart-5: oklch(0.577 0.215 27.3);
+  /* Orange of the Expenses bars beside the indigo Revenue ones (Branch Management, ) */
+  --chart-expense: oklch(0.646 0.222 41.1);
+  --radius: 0.5rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.372 0.039 257.3);
+  --sidebar-primary: oklch(0.413 0.210 267.3);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.959 0.016 274.8);
+  --sidebar-accent-foreground: oklch(0.413 0.210 267.3);
+  --sidebar-border: oklch(0.929 0.013 255.5);
+  --sidebar-ring: oklch(0.413 0.210 267.3);
+}
+
+/* Hide scrollbars everywhere (page, sidebar, inner panels); scrolling still works */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Night ledger. A warm graphite ground (not blue-black), cards and menus that rise from it by tone (hairline borders, no glow),
+   the sidebar and the top bar on the same surface as the cards, calm green and coral for money in and out, the brand blue only
+   for actions and the selected item, and a brass focus ring (the lamp on the desk). The light theme comes from Figma; this one
+   is designed on its own. Contrast checked: text 12:1 or more on every surface, muted text 6:1 or more, white on the brand
+   blue 4.9:1, the focus ring 3.3:1 at its default strength. */
+.dark {
+  --background: oklch(0.195 0.006 80);
+  --foreground: oklch(0.945 0.010 85);
+  --card: oklch(0.238 0.007 80);
+  --card-foreground: oklch(0.945 0.010 85);
+  --popover: oklch(0.278 0.008 80);
+  --popover-foreground: oklch(0.945 0.010 85);
+  --primary: oklch(0.56 0.18 270);
+  --primary-foreground: oklch(1 0 0);
+  --highlight: oklch(0.78 0.11 185);
+  --highlight-foreground: oklch(0.195 0.006 80);
+  --secondary: oklch(0.290 0.008 80);
+  --secondary-foreground: oklch(0.945 0.010 85);
+  --muted: oklch(0.290 0.008 80);
+  --muted-foreground: oklch(0.745 0.013 82);
+  --accent: oklch(0.305 0.040 270);
+  --accent-foreground: oklch(0.90 0.05 272);
+  --destructive: oklch(0.72 0.15 25);
+  --success: oklch(0.76 0.14 155);
+  --success-ink: oklch(0.84 0.12 155);
+  --danger-ink: oklch(0.82 0.11 25);
+  --warning-ink: oklch(0.87 0.12 85);
+  --change-up: oklch(0.76 0.14 155);
+  --change-down: oklch(0.72 0.15 25);
+  --border: oklch(0.95 0.01 85 / 9%);
+  --input: oklch(0.95 0.01 85 / 14%);
+  --ring: oklch(0.80 0.12 82);
+  --chart-1: oklch(0.66 0.15 270);
+  --chart-2: oklch(0.78 0.11 185);
+  --chart-3: oklch(0.80 0.14 80);
+  --chart-4: oklch(0.745 0.013 82);
+  --chart-5: oklch(0.72 0.15 25);
+  --chart-expense: oklch(0.74 0.15 50);
+  --sidebar: oklch(0.238 0.007 80);
+  --sidebar-foreground: oklch(0.945 0.010 85);
+  --sidebar-primary: oklch(0.56 0.18 270);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.305 0.040 270);
+  --sidebar-accent-foreground: oklch(0.90 0.05 272);
+  --sidebar-border: oklch(0.95 0.01 85 / 9%);
+  --sidebar-ring: oklch(0.80 0.12 82);
+}
+
+/* With no `js` class (scripts off or failed), follow the system theme with the same
+   tokens as `.dark`. Keep in sync with `.dark` above. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.js) {
+    color-scheme: dark;
+    /* Same palette as `.dark` */
+    --background: oklch(0.195 0.006 80);
+    --foreground: oklch(0.945 0.010 85);
+    --card: oklch(0.238 0.007 80);
+    --card-foreground: oklch(0.945 0.010 85);
+    --popover: oklch(0.278 0.008 80);
+    --popover-foreground: oklch(0.945 0.010 85);
+    --primary: oklch(0.56 0.18 270);
+    --primary-foreground: oklch(1 0 0);
+    --highlight: oklch(0.78 0.11 185);
+    --highlight-foreground: oklch(0.195 0.006 80);
+    --secondary: oklch(0.290 0.008 80);
+    --secondary-foreground: oklch(0.945 0.010 85);
+    --muted: oklch(0.290 0.008 80);
+    --muted-foreground: oklch(0.745 0.013 82);
+    --accent: oklch(0.305 0.040 270);
+    --accent-foreground: oklch(0.90 0.05 272);
+    --destructive: oklch(0.72 0.15 25);
+    --success: oklch(0.76 0.14 155);
+    --success-ink: oklch(0.84 0.12 155);
+    --danger-ink: oklch(0.82 0.11 25);
+    --warning-ink: oklch(0.87 0.12 85);
+    --change-up: oklch(0.76 0.14 155);
+    --change-down: oklch(0.72 0.15 25);
+    --border: oklch(0.95 0.01 85 / 9%);
+    --input: oklch(0.95 0.01 85 / 14%);
+    --ring: oklch(0.80 0.12 82);
+    --chart-1: oklch(0.66 0.15 270);
+    --chart-2: oklch(0.78 0.11 185);
+    --chart-3: oklch(0.80 0.14 80);
+    --chart-4: oklch(0.745 0.013 82);
+    --chart-5: oklch(0.72 0.15 25);
+    --chart-expense: oklch(0.74 0.15 50);
+    --sidebar: oklch(0.238 0.007 80);
+    --sidebar-foreground: oklch(0.945 0.010 85);
+    --sidebar-primary: oklch(0.56 0.18 270);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.305 0.040 270);
+    --sidebar-accent-foreground: oklch(0.90 0.05 272);
+    --sidebar-border: oklch(0.95 0.01 85 / 9%);
+    --sidebar-ring: oklch(0.80 0.12 82);
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Tailwind v4 dropped the pointer cursor on buttons; every clickable control gets it back. Outside
+   any layer on purpose: the shadcn menu, select and combobox items carry `cursor-default`, and a
+   rule in `@layer base` loses to it. Anything disabled keeps its own cursor. The outer `:not` tests the
+   element that matched, so a label tests its control inside: base-ui disables the visible control
+   (`data-disabled`) and its hidden input (`disabled`). */
+:is(
+    a[href],
+    button,
+    summary,
+    [role="button"],
+    [role="link"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"],
+    [role="tab"],
+    [role="option"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="combobox"]:not(input),
+    label:has(:is(input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="switch"]):not(:disabled, [aria-disabled="true"], [data-disabled]))
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+  cursor: pointer;
+}
+
+/* The app's top bar is sticky (h-16): scrolled-to fields and anchors land below it, not under it */
+html:has([data-app-shell]) {
+  scroll-padding-top: 5rem;
+}
+
+/* Landing page motion is screen-only and respects reduced-motion preferences. */
+
+/* Smooth in-page jumps, only on the landing page and only without reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-landing]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* CSS starts the hero entrance on first paint; text and artwork finish within 1.2 seconds. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes landing-rise {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes landing-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .landing-rise {
+    animation: landing-rise 0.5s ease-out var(--landing-delay, 0ms) both;
+  }
+  .landing-fade {
+    animation: landing-fade 0.6s ease-out 0.2s both;
+  }
+}
+
+/* Content stays visible unless the reveal controller activates and marks each section. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* switchTheme() in src/lib/theme.ts adds `theme-switching` while the browser's view transition
+   runs: the old snapshot stays still and the new theme grows over it as a circle, which
+   switchTheme animates on the new snapshot (Web Animations). Here only the browser's default
+   cross-fade is turned off. Scoped to `.theme-switching` so any other view transition is
+   untouched; reduced motion never gets here, because the switch is instant.
+   Kept cheap so it stays smooth: the rules match only the transition's pseudo-elements, so the
+   class restyles nothing else (a `.theme-switching *` rule here, and CSS variables on <html>
+   for the circle, used to restyle the whole page on the click and at the end). The page's own
+   colour transitions (~150 ms) end long before the circle, so they needn't be turned off. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-switching::view-transition-old(root),
+  :root.theme-switching::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* The phones of "On your phone" rise into place. Hidden only once the client stage
+   has added `phones-ready`, and only until it marks itself `data-risen`, so with scripts off,
+   under reduced motion or if the bundle fails they are never hidden. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .phones-ready [data-phone-stage]:not([data-risen]) [data-phone] {
+    visibility: hidden;
+  }
+}
+
+/* The app screens' entrance, in the landing page's style and shorter, because these screens are
+   used all day. A loaded screen's sections rise in turn (`app-stagger`, set by ScreenLoad), the KPI
+   cards one by one in place of their row, then the rows fade in. `backwards`, not `both`: nothing is
+   left on the element afterwards, so a finished section keeps no stacking context. Screen only and
+   no reduced motion, so printing and "reduce motion" show the final state at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes app-rise {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes app-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  .app-rise,
+  .app-stagger > *,
+  .app-stagger [data-slot="kpi-card"] {
+    animation: app-rise 350ms ease-out backwards;
+  }
+  .app-stagger > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .app-stagger > :nth-child(n + 3) {
+    animation-delay: 160ms;
+  }
+  .app-stagger > :has(> [data-slot="kpi-card"]) {
+    animation: none;
+  }
+  .app-stagger [data-slot="kpi-card"]:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .app-stagger [data-slot="kpi-card"]:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .app-stagger [data-slot="kpi-card"]:nth-child(n + 4) {
+    animation-delay: 180ms;
+  }
+  /* The dashboard's cards, on its first paint only (`data-entering`, removed by the board once
+     played, so a re-ordered or re-created grid never plays it again) */
+  [data-entering] > * {
+    animation: app-rise 350ms ease-out backwards;
+  }
+  [data-entering] > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  [data-entering] > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  [data-entering] > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  [data-entering] > :nth-child(n + 5) {
+    animation-delay: 160ms;
+  }
+  [data-row] {
+    animation: app-fade 300ms ease-out 120ms backwards;
+  }
+  [data-row]:nth-child(2) {
+    animation-delay: 160ms;
+  }
+  [data-row]:nth-child(3) {
+    animation-delay: 200ms;
+  }
+  [data-row]:nth-child(n + 4) {
+    animation-delay: 240ms;
+  }
+}
+
+/* Dialog motion follows the same reduced-motion setting as the dialog library. */
+@media screen and (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-overlay"],
+  [data-slot="dialog-content"] {
+    animation: none;
+  }
+}
+
+/* A printed page is a document: the buttons and menus that only work on screen stay off it */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  main button,
+  main [role="menu"],
+  [data-slot="toast"],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+}

@@ -1,0 +1,9 @@
+.git
+node_modules
+.next
+.ci-home
+.ci-docker
+.env*
+qa-reports
+coverage
+e2e

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="724" height="540" viewBox="0 0 724 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="724" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#E1E7FF"/><stop offset="1" stop-color="#F5F6FC"/></linearGradient>
+    <filter id="shadow" x="126" y="88" width="472" height="364" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="724" height="540" rx="36" fill="url(#bg)"/>
+  <circle cx="680" cy="72" r="160" fill="#fff" fill-opacity=".28"/>
+  <circle cx="60" cy="500" r="140" fill="#fff" fill-opacity=".3"/>
+  <rect x="150" y="120" width="424" height="300" rx="28" fill="#8A9AE0" fill-opacity=".2" filter="url(#shadow)"/>
+  <rect x="164" y="112" width="396" height="316" rx="28" fill="white"/>
+  <rect x="198" y="148" width="104" height="12" rx="6" fill="#E2E7FF"/>
+  <rect x="198" y="177" width="68" height="9" rx="4.5" fill="#EEF0FA"/>
+  <path d="M210 340L272 298L330 316L391 254L448 272L514 214" stroke="#243CC4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="272" cy="298" r="7" fill="white" stroke="#243CC4" stroke-width="5"/>
+  <circle cx="391" cy="254" r="7" fill="white" stroke="#243CC4" stroke-width="5"/>
+  <circle cx="514" cy="214" r="7" fill="white" stroke="#243CC4" stroke-width="5"/>
+  <path d="M206 374H518" stroke="#EEF0FA" stroke-width="2" stroke-dasharray="5 8"/>
+  <rect x="206" y="391" width="72" height="10" rx="5" fill="#E1E7FF"/>
+  <rect x="296" y="391" width="72" height="10" rx="5" fill="#E1E7FF"/>
+  <rect x="386" y="391" width="72" height="10" rx="5" fill="#E1E7FF"/>
+  <rect x="476" y="391" width="42" height="10" rx="5" fill="#E1E7FF"/>
+</svg>
